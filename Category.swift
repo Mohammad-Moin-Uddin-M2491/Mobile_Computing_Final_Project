@@ -2,7 +2,7 @@
 //  Category.swift
 //  Expense Tracker
 //
-//  Created by Janarthanan Kannan on 01/01/26.
+//  Created by PRINCE on 24/03/26.
 //
 
 import Foundation
