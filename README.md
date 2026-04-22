@@ -106,7 +106,7 @@ This project follows a practical MVVM style:
 ## Folder Structure
 
 ```text
-Expense-Tracker-Full__OLD/
+Expense-Tracker-Full/
 ├── README.md
 ├── Expense Tracker/
 │   ├── Expense_TrackerApp.swift
