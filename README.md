@@ -1,3 +1,4 @@
+<img width="555" height="1058" alt="Screenshot 2026-04-20 at 11 41 13ΓÇ»PM" src="https://github.com/user-attachments/assets/4012a5b0-d290-4f2b-b39c-a0de11f948f0" />
 # Expense Tracker (SwiftUI + Firebase)
 
 An iOS expense tracking application built with SwiftUI and Firebase.
