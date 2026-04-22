@@ -1,3 +1,8 @@
+<img width="555" height="1058" alt="Screenshot 2026-04-20 at 11 41 39ΓÇ»PM" src="https://github.com/user-attachments/assets/532638fc-f220-40d4-a88d-98fe19004d92" />
+<img width="555" height="1058" alt="Screenshot 2026-04-20 at 11 41 25ΓÇ»PM" src="https://github.com/user-attachments/assets/98b2fa8d-4d5c-4377-9f48-452bc56dba78" />
+<img width="555" height="1058" alt="Screenshot 2026-04-20 at 11 41 21ΓÇ»PM" src="https://github.com/user-attachments/assets/fa522749-02ca-4998-b2f1-bf53e2adc30b" />
+<img width="555" height="1058" alt="Screenshot 2026-04-20 at 11 41 17ΓÇ»PM" src="https://github.com/user-attachments/assets/157937c0-6753-4048-884a-b8f1aaf2367e" />
+<img width="555" height="1058" alt="Screenshot 2026-04-20 at 11 42 09ΓÇ»PM" src="https://github.com/user-attachments/assets/7d34c6b9-5495-4827-890a-75966a2969a5" />
 <img width="555" height="1058" alt="Screenshot 2026-04-20 at 11 41 13ΓÇ»PM" src="https://github.com/user-attachments/assets/4012a5b0-d290-4f2b-b39c-a0de11f948f0" />
 # Expense Tracker (SwiftUI + Firebase)
 
