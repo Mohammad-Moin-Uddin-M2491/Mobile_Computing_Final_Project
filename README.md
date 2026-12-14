@@ -1,269 +1,118 @@
-<img width="735" height="1600" alt="WhatsApp Image 2026-04-21 at 20 14 11" src="https://github.com/user-attachments/assets/2f3fb9c5-df05-4237-a336-72a0a75989bb" />
-<img width="735" height="1600" alt="WhatsApp Image 2026-04-21 at 20 14 11" src="https://github.com/user-attachments/assets/24f978bb-dfa3-4790-bace-a88f6bd16ce1" />
-<img width="555" height="1058" alt="Screenshot 2026-04-20 at 11 41 39ΓÇ»PM" src="https://github.com/user-attachments/assets/532638fc-f220-40d4-a88d-98fe19004d92" />
-<img width="555" height="1058" alt="Screenshot 2026-04-20 at 11 41 25ΓÇ»PM" src="https://github.com/user-attachments/assets/98b2fa8d-4d5c-4377-9f48-452bc56dba78" />
-<img width="555" height="1058" alt="Screenshot 2026-04-20 at 11 41 21ΓÇ»PM" src="https://github.com/user-attachments/assets/fa522749-02ca-4998-b2f1-bf53e2adc30b" />
-<img width="555" height="1058" alt="Screenshot 2026-04-20 at 11 41 17ΓÇ»PM" src="https://github.com/user-attachments/assets/157937c0-6753-4048-884a-b8f1aaf2367e" />
-<img width="555" height="1058" alt="Screenshot 2026-04-20 at 11 42 09ΓÇ»PM" src="https://github.com/user-attachments/assets/7d34c6b9-5495-4827-890a-75966a2969a5" />
-<img width="555" height="1058" alt="Screenshot 2026-04-20 at 11 41 13ΓÇ»PM" src="https://github.com/user-attachments/assets/4012a5b0-d290-4f2b-b39c-a0de11f948f0" />
-# Expense Tracker (SwiftUI + Firebase)
+# Expense Tracker for iOS
 
-An iOS expense tracking application built with SwiftUI and Firebase.
-It helps users manage income and expenses, track category-wise spending, compare month-over-month trends, and visualize financial activity with interactive charts.
+Expense Tracker is a Mobile Computing course project built with SwiftUI and Firebase. It gives users one place to record income and expenses, organize spending into custom categories, and see how daily spending and monthly totals change.
 
-![Expense Tracker Banner](screens/expense_tracker_banner.png)
+Running the app requires an Xcode project, supporting source files and assets, and a Firebase configuration. See [Build and run](#build-and-run).
 
-## Table of Contents
+## Features
 
-1. [Project Overview](#project-overview)
-2. [Key Features](#key-features)
-3. [Tech Stack](#tech-stack)
-4. [Architecture](#architecture)
-5. [Folder Structure](#folder-structure)
-6. [Firestore Data Model](#firestore-data-model)
-7. [Getting Started](#getting-started)
-8. [How to Run](#how-to-run)
-9. [Testing](#testing)
-10. [Troubleshooting](#troubleshooting)
-11. [Roadmap Ideas](#roadmap-ideas)
-12. [Contributing](#contributing)
+| Area | Behavior in the checked-in source |
+| --- | --- |
+| Accounts | Register with email and password, record a name and mobile number with a country dialing code, select a display currency, sign in, request a password reset by email, and sign out. The Profile screen displays account details. |
+| Quick Add | Create categories with searchable SF Symbols icons. Record income with an amount, date, and required note. Record expenses with a category, amount, payment type, and date, then confirm before saving. |
+| Dashboard and history | See current-month income and expense totals, comparisons with the previous month, and up to three expense entries. The income list sorts records by date, newest first. |
+| Spending charts | Switch between the current week and month, tap a daily bar to see its amount, and view income, expenses, savings, and each category’s share of spending for the selected period. |
 
-## Project Overview
+## Screenshots
 
-Expense Tracker is a personal finance app for iOS where users can:
+<p>
+  <img src="https://github.com/user-attachments/assets/24f978bb-dfa3-4790-bace-a88f6bd16ce1" alt="Dashboard showing income, expenses, and a month-over-month comparison" width="225">
+  <img src="https://github.com/user-attachments/assets/2f3fb9c5-df05-4237-a336-72a0a75989bb" alt="Weekly spending bars and an income, expense, and savings donut chart" width="225">
+  <img src="https://github.com/user-attachments/assets/532638fc-f220-40d4-a88d-98fe19004d92" alt="Add Expense form with category, amount, payment type, and date fields" width="234">
+</p>
 
-- Register and log in with Firebase Authentication
-- Set profile details (name, mobile, country, currency)
-- Create custom spending categories with SF Symbols icons
-- Add income and expense records
-- View grouped transaction lists
-- Analyze spending through weekly/monthly charts and category summaries
+More screens from the earlier build include [registration](https://github.com/user-attachments/assets/7d34c6b9-5495-4827-890a-75966a2969a5), [Quick Add](https://github.com/user-attachments/assets/98b2fa8d-4d5c-4377-9f48-452bc56dba78), [Collections](https://github.com/user-attachments/assets/fa522749-02ca-4998-b2f1-bf53e2adc30b), and a [simulator view of the weekly chart](https://github.com/user-attachments/assets/4012a5b0-d290-4f2b-b39c-a0de11f948f0). The screenshots illustrate the interface and show some screens whose supporting source is absent from this checkout.
 
-The app currently uses a dark-themed SwiftUI interface and Firebase Firestore as the backend data store.
+## Architecture and calculations
 
-## Key Features
+The app uses SwiftUI for its screens, Combine’s `ObservableObject` and `@Published` for view state, SF Symbols for icons, and Apple’s Charts framework for the spending bars. The code is organized in an MVVM style. Some views, such as the income form, write to Firebase directly. The app delegate configures Firebase, and the app provides a shared `AuthViewModel` through the SwiftUI environment.
 
-### Authentication and Profile
-
-- Email/password sign up and sign in
-- Password reset via email
-- Profile data stored in Firestore (`users/{uid}`)
-- Country-aware mobile and currency selection
-
-### Expense and Income Management
-
-- Add expenses with:
-	- Category
-	- Amount
-	- Payment type (cash/card/bank, etc.)
-	- Date
-- Add income with amount, note, and date
-- Manage categories with icon search and custom selection
-
-### Dashboard and Collections
-
-- Home screen with:
-	- Total balance
-	- Current month income and expense
-	- Month-over-month trend percentages
-	- Recent income/expense previews
-- Collections tab with category grid and quick previews
-- Full list screens for incomes and expenses
-- Expense edit and delete actions with confirmation
-
-### Analytics
-
-- Weekly and monthly spending bar charts
-- Income vs Expense vs Savings donut visualization
-- Category summary with percentages
-- Currency-aware formatting across screens
-
-## Tech Stack
-
-- Language: Swift 6
-- UI: SwiftUI
-- Charts: Apple Charts framework
-- Backend: Firebase
-	- Firebase Auth
-	- Cloud Firestore
-- Dependency Management: Swift Package Manager (via Xcode)
-
-## Architecture
-
-This project follows a practical MVVM style:
-
-- `Views`: SwiftUI screens and components
-- `ViewModels`: state management, validation, business logic, Firestore calls orchestration
-- `Models`: app data entities (`Income`, `Expenses`, `Category`, etc.)
-- `Helpers`: utility functions, shared UI helpers, formatting, chart helpers, and logging
-
-### Main flow
-
-1. `Expense_TrackerApp` initializes Firebase.
-2. `AuthViewModel` is injected as a shared environment object.
-3. `ContentView` opens login flow.
-4. After authentication, user lands on `ExpenseHomeView` with tab-based navigation.
-
-## Folder Structure
-
-```text
-Expense-Tracker-Full/
-├── README.md
-├── Expense Tracker/
-│   ├── Expense_TrackerApp.swift
-│   ├── Helpers/
-│   ├── Models/
-│   ├── ViewModels/
-│   └── Views/
-├── Expense Tracker.xcodeproj/
-└── screens/
+```mermaid
+flowchart LR
+    Account["Account screens"] --> AuthVM["AuthViewModel"]
+    AuthVM --> Auth["Firebase Authentication"]
+    AuthVM -->|Write and observe profile| DB["Cloud Firestore"]
+    Forms["Quick Add forms"] -->|Write records| DB
+    Views["Dashboard, history, and charts"] --> VM["Dashboard and chart view models"]
+    VM -->|Load records for the user| Manager["FirestoreManager (source missing)"]
+    Manager --> DB
 ```
 
-## Firestore Data Model
+- **Dashboard.** The income and expense cards sum each set of current-month records and compare their totals with the prior month. The view model requests those months by offset. The card labeled “AI Insight” uses fixed rules based on cash flow and savings rate, including a 20% savings threshold. It uses no model or AI service.
+- **Charts.** The chart view model loads the signed-in user’s income and expense history, then filters it on the device using the current calendar. The weekly range runs Monday through Sunday. The monthly range runs from the first day of the month up to the first day of the next month. The app sums expenses by day, fills days without entries with zero, and groups expenses by category ID. Categories are ranked by spending and shown with their rounded percentage of period spending.
+- **Savings and currency.** Chart savings are calculated as `max(income − expenses, 0)`. The screen passes income, expenses, and savings to the donut component, so the donut should be read as a summary of those three amounts. The profile’s currency determines the display symbol. Transaction documents store numeric amounts without a per-record currency or conversion rate.
 
-The app uses top-level Firestore collections with a `userId` field for ownership.
+### Firestore data model
 
-### 1) `users` collection
+The app writes to four top-level collections. Firebase Authentication supplies the user ID (UID). The profile document uses the UID as its document ID. Categories and transaction records carry a `userId` field. This table describes the fields written by the included code.
 
-Document ID: `uid` from Firebase Auth
+| Collection and document ID | Fields |
+| --- | --- |
+| `users/{uid}` | `uid`, `email`, `firstName`, `lastName`, `mobile`, `country`, `currency`, `createdAt`, `updatedAt`. The `country` map contains `isoCode`, `name`, `dialCode`, and `currencyName`. |
+| `category/{uuid}` | `id`, `userId`, `name`, `iconName`, `createdAt`, `updatedAt`. The collection name is singular. |
+| `expenses/{uuid}` | `id`, `userId`, `categoryId`, `categoryName`, `categoryIcon`, `amount`, `paymentType`, `date`, `createdAt`, `updatedAt`. Category labels and icons are copied into each expense when saved. |
+| `incomes/{autoId}` | `userId`, `amount`, `date`, `note`, `createdAt`. Firestore generates the document ID. The Swift `Income` model expects a `uid` value, so the missing read layer needs to supply it when mapping this payload. |
 
-Example fields:
+The transaction date comes from the form and is written as a Firestore timestamp. Creation and update timestamps, where present, are assigned by Firestore.
 
-```json
-{
-	"uid": "<firebase_uid>",
-	"email": "user@example.com",
-	"firstName": "John",
-	"lastName": "Doe",
-	"mobile": "1234567890",
-	"country": {
-		"isoCode": "US",
-		"name": "United States",
-		"dialCode": "1",
-		"currencyName": "USD - US Dollar"
-	},
-	"currency": "USD - US Dollar",
-	"createdAt": "serverTimestamp",
-	"updatedAt": "serverTimestamp"
-}
-```
+## Repository structure
 
-### 2) `category` collection
+All 19 Swift files are in the repository root.
 
-```json
-{
-	"id": "<uuid>",
-	"userId": "<firebase_uid>",
-	"name": "Food",
-	"iconName": "fork.knife",
-	"createdAt": "serverTimestamp",
-	"updatedAt": "serverTimestamp"
-}
-```
+| Area | Files |
+| --- | --- |
+| App entry point | [Expense_TrackerApp.swift](Expense_TrackerApp.swift) |
+| Accounts and profiles | [AuthViewModel.swift](AuthViewModel.swift), [LoginView.swift](LoginView.swift), [RegisterView.swift](RegisterView.swift), [ProfileView.swift](ProfileView.swift) |
+| Dashboard and income history | [ExpenseHomeView.swift](ExpenseHomeView.swift), [ExpenseHomeViewModel.swift](ExpenseHomeViewModel.swift), [IncomesListView.swift](IncomesListView.swift) |
+| Spending analysis | [ExpenseChartView.swift](ExpenseChartView.swift), [ChartViewModel.swift](ChartViewModel.swift) |
+| Record entry and category management | [GeneralAddView.swift](GeneralAddView.swift), [AddCategorySheet.swift](AddCategorySheet.swift), [CategoriesViewModel.swift](CategoriesViewModel.swift), [AddExpenseView.swift](AddExpenseView.swift), [AddExpenseViewModel.swift](AddExpenseViewModel.swift), [AddIncomeSheet.swift](AddIncomeSheet.swift) |
+| Record models | [Category.swift](Category.swift), [Expense.swift](Expense.swift), [Income.swift](Income.swift) |
 
-### 3) `expenses` collection
+## Build and run
 
-```json
-{
-	"id": "<uuid>",
-	"userId": "<firebase_uid>",
-	"categoryId": "<uuid>",
-	"categoryName": "Food",
-	"categoryIcon": "fork.knife",
-	"amount": 45.5,
-	"paymentType": "Cash",
-	"date": "timestamp",
-	"createdAt": "serverTimestamp",
-	"updatedAt": "serverTimestamp"
-}
-```
+The checkout is a source snapshot. It has no `.xcodeproj`, `.xcworkspace`, package manifest or lockfile, Firebase configuration, or Firestore rules. Cloning provides the source for review. A simulator build depends on recovering or implementing the missing app components listed below.
 
-### 4) `incomes` collection
+1. On macOS, clone the repository. Use an Xcode version supported by your chosen Firebase Apple SDK. The simulator screenshots show iOS 26.4. The original deployment target and SDK version are unspecified. [Firebase Apple setup and prerequisites](https://firebase.google.com/docs/ios/setup)
 
-```json
-{
-	"userId": "<firebase_uid>",
-	"amount": 1200,
-	"date": "timestamp",
-	"note": "Salary",
-	"createdAt": "serverTimestamp"
-}
-```
+   ```sh
+   git clone https://github.com/Mohammad-Moin-Uddin-M2491/Mobile_Computing_Final_Project.git
+   cd Mobile_Computing_Final_Project
+   ```
 
-## Getting Started
+2. Open the complete project in Xcode if you have it. To reconstruct the target, create a SwiftUI iOS app, add the Swift files above to its app target, and use `Expense_TrackerApp` as the sole `@main` entry point. Supply the following missing definitions and resources.
 
-### Prerequisites
+   | Area | Required definitions or resources referenced by the source |
+   | --- | --- |
+   | App shell and account UI | `ContentView`, `CustomTabBar`, `RegisterViewModel`, `ForgotPasswordSheet`, `CountryData`, `RemoteFlagView`, `PasswordStrengthView`, and the login `logo` asset |
+   | Record access and lists | `FirestoreManager`, `GroupCollectionsView`, `ExpensesListView`, `TransactionRowView`, `IncomeRowView`, `CategorySpending`, `SymbolCatalog`, `PaymentType`, and toast helpers |
+   | Charts and formatting | `WeeklySpending`, `CategoryData`, `CategoryDonutGlowChart`, and shared currency, date, color, and trend helpers |
 
-- macOS with latest stable Xcode
-- iOS Simulator or a physical iPhone
-- Firebase project with:
-	- Authentication (Email/Password)
-	- Firestore Database
+3. In Xcode, choose **File → Add Package Dependencies** and add `https://github.com/firebase/firebase-ios-sdk.git` using Swift Package Manager. Link the app target to `FirebaseAuth` and `FirebaseFirestore`, which bring in `FirebaseCore`. Follow the SDK guide for the selected version’s linker and app delegate settings. [Firebase Apple SDK installation](https://firebase.google.com/docs/ios/setup)
+4. In the Firebase console, register an iOS app using the exact Xcode bundle identifier. Download `GoogleService-Info.plist` and add it to the app target so it is copied into the application bundle. Enable **Email/Password** in Authentication and create a Cloud Firestore database. [Firebase app registration and configuration](https://firebase.google.com/docs/ios/setup) · [Email/password authentication setup](https://firebase.google.com/docs/auth/ios/password-auth)
+5. Configure Firestore rules for the data model above. Allow signed-in users to access only their own profile and records. Transaction and category queries should constrain `userId` to the signed-in UID to match ownership rules. [Firestore rules and ownership queries](https://firebase.google.com/docs/firestore/security/rules-query)
+6. With the complete target and Firebase configuration in place, select an iPhone simulator and choose **Product → Run** (`⌘R`). If Firebase fails to initialize, check the plist name, bundle identifier, and target membership. For Firestore permission errors, check both ownership rules and the query filters.
 
-### Firebase setup
+## Verification and limitations
 
-1. Create a Firebase project in Firebase Console.
-2. Add an iOS app with your bundle identifier.
-3. Download `GoogleService-Info.plist`.
-4. Place the plist file in the app target root (`Expense Tracker/`) and ensure target membership is enabled.
-5. In Firebase Console, enable Email/Password sign-in method.
-6. Create Firestore database in production or test mode.
+The checkout includes SwiftUI previews. It contains no automated test target, benchmark data, or formal evaluation results. Once the missing components are restored, the following manual checks can validate the main flows with a Firebase test project.
 
-## How to Run
+1. Register and sign in with a test account. Confirm that the profile loads, then check sign-out and the password reset email for that account.
+2. Use **Quick Add** to create two categories. Add an income of 100 and two expenses of 30 and 10, one in each category, all dated today. Reopen the dashboard and charts. On a clean account, the selected period should show income of 100, expenses of 40, savings of 60, and category shares of 75% and 25%.
+3. Switch between **This Week** and **This Month** and check that the recorded expenses appear on the correct day. Sign in with a second test account and verify that the first account’s records are inaccessible.
 
-1. Open `Expense Tracker.xcodeproj` in Xcode.
-2. Let Xcode resolve Swift Package Manager dependencies.
-3. Select an iOS simulator.
-4. Build and run (`Cmd + R`).
+Known limitations in the supplied source:
 
-## Testing
+- The dashboard’s **Total Balance** subtracts current-month expenses from the first returned income entry. It can differ from the net of all monthly income and expenses. The dashboard’s expense rows also display a fixed “Cash” label even though the form stores the selected payment type.
+- Registration creates the Firebase Auth account before writing the Firestore profile. The registration screen checks the account flag after a fixed delay, so a success message can appear before the profile write has succeeded.
+- The Collections screen and full expense list are referenced but absent. The dashboard view model delegates expense editing and deletion to an absent `FirestoreManager`, so the end-to-end behavior of those actions cannot be verified from this checkout.
 
-The project includes tests for stats helper behavior (percent changes, formatting, and trend colors).
+Earlier roadmap ideas include category budgets, recurring transactions, CSV import and export, improved offline syncing, and shared household accounts.
 
-- Test file: `Expense Tracker/Helpers/StatsHelpersTests.swift`
+## Contributors
 
-Run tests from Xcode:
+| Contributor | Contributions recorded in Git |
+| --- | --- |
+| Mohammad Moin Uddin Moin | Firebase app bootstrap, account and profile data flow, login and registration screens, dashboard UI and view model, and project documentation. |
+| Nure Alam Siddiki Prince (`PrinceSiddiki110`) | Transaction and category models, expense and income entry, category management, Quick Add, spending charts, income history, and the Profile screen. |
 
-1. Open Product menu.
-2. Select Test (`Cmd + U`).
-
-## Troubleshooting
-
-### Firebase not initialized
-
-- Ensure `GoogleService-Info.plist` exists and is included in the app target.
-- Confirm `FirebaseApp.configure()` is called at launch.
-
-### Firestore permission errors
-
-- Verify Firestore rules allow authenticated read/write for expected collections.
-- Confirm the app writes `userId` correctly for incomes, expenses, and categories.
-
-### Empty charts or dashboard data
-
-- Add some income and expense records first.
-- Ensure record `date` fields are valid Firestore timestamps.
-
-### Build issues after dependency updates
-
-- Clean build folder in Xcode.
-- Reset package caches if needed and resolve packages again.
-
-## Roadmap Ideas
-
-- Budget limits by category
-- Recurring transactions
-- CSV export/import
-- Better offline support and syncing
-- Multi-account or shared household mode
-
-## Contributing
-
-Contributions are welcome.
-
-1. Fork the repository
-2. Create a feature branch
-3. Commit your changes with clear messages
-4. Open a pull request
-
-Please keep code style consistent with the existing SwiftUI + MVVM structure.
+Several source file headers also credit Janarthanan Kannan, including those in the app entry point, authentication view model, and home dashboard.
